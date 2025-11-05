@@ -1,0 +1,70 @@
+﻿@model _FHS_Library_Management.Models.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Thông tin";
+    Layout = "_ProfileLayout"; // Hoặc layout bạn muốn dùng
+}
+
+<h1>Chỉnh sửa Thông tin Tài khoản</h1>
+<hr />
+
+<div style="max-width: 500px;">
+    <form asp-action="EditProfile" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        @* Input ẩn chứa ID *@
+        <input type="hidden" asp-for="Id" />
+        @* Input ẩn chứa tên ảnh hiện tại để gửi lại khi validation lỗi *@
+        <input type="hidden" asp-for="CurrentAvatar" />
+
+        @* Hiển thị Email (không cho sửa) *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="Gmail"></label>
+            <input asp-for="Gmail" style="width: 100%; padding: 5px; background-color: #e9ecef;" readonly />
+        </div>
+
+        @* Sửa Tên người dùng *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TenNguoiDung"></label>
+            <input asp-for="TenNguoiDung" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TenNguoiDung" style="color: red;"></span>
+        </div>
+
+        @* Sửa Giới thiệu *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="GioiThieu"></label>
+            <textarea asp-for="GioiThieu" style="width: 100%; padding: 5px;"></textarea>
+            <span asp-validation-for="GioiThieu" style="color: red;"></span>
+        </div>
+
+        @* Hiển thị Ảnh hiện tại (nếu có) *@
+        @if (!string.IsNullOrEmpty(Model.CurrentAvatar))
+        {
+            <div style="margin-bottom: 10px;">
+                <label>Ảnh hiện tại:</label><br />
+                <img src="/images/avatars/@Model.CurrentAvatar" style="max-width: 150px; max-height: 150px;" alt="Ảnh đại diện hiện tại" />
+            </div>
+        }
+
+        @* Ô Upload Ảnh Mới *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="AvatarFile"></label>
+            <input asp-for="AvatarFile" type="file" style="width: 100%;" />
+            <span asp-validation-for="AvatarFile" style="color: red;"></span>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <input type="submit" value="Lưu thay đổi" style="padding: 10px 15px;" />
+        </div>
+    </form>
+</div>
+
+<div style="margin-top: 20px;">
+    <a asp-action="Profile">Hủy và Quay lại Profile</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

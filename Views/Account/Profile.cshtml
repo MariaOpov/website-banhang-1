@@ -1,0 +1,44 @@
+﻿@using _FHS_Library_Management.Models;
+@model Account;
+@{
+    ViewData["Title"] = "Profile";
+    Layout = "~/Views/Shared/_ProfileLayout.cshtml";
+}
+<link href="~/css/profile.css" rel="stylesheet" />
+
+<h2 class="title">Thông tin tài khoản:</h2>
+<div class="container">
+    <div class="profile-container">
+        <div class="profile-img-container">
+            @if(!string.IsNullOrEmpty(Model.AvatarNguoiDung))
+            {
+                <img class="profile-img"
+                     src="/images/avatars/@Model.AvatarNguoiDung"
+                     alt="Ảnh người dùng" />
+            } 
+            else
+            {
+                <img class="profile-img"
+                     src="/images/avatars/default-avatar.jpg"
+                     alt="Ảnh người dùng" />
+            }
+        </div>
+        <div class="profile-info-container">
+            <div class="profile-name">
+                <h3>Tên người dùng: @Model.TenNguoiDung:</h3>
+                <p>Mã: @Model.IdnguoiDung</p>
+                <p>Email: @Model.Gmail</p>
+                <p>Vai trò: @Model.Role</p>
+            </div>
+            <div class="profile-description">
+                <h4>Giới thiệu</h4>
+                <p>@(Model.GioiThieu ?? "Chưa có giới thiệu")</p>
+            </div>
+            <div class="profile-create-date">
+                <p>Ngày tham gia: @Model.NgayTao.ToString("dd/MM/yyyy")</p>
+            </div>
+            <a asp-action="EditProfile">Chỉnh sửa thông tin</a>
+        </div>
+    </div>
+</div>
+

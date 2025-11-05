@@ -1,0 +1,23 @@
+﻿@using _FHS_Library_Management.Models
+@model IEnumerable<LoaiVppham>
+
+<link rel="stylesheet" href="~/css/menu-type.css" asp-append-version="true" />
+
+@* Đổi tên class cho rõ ràng hơn *@
+<div class="vpp-sub-menu">
+    <a class="vpp-sub-menu__item"
+       asp-controller="VanPhongPham"
+       asp-action="Index"
+       asp-route-id="">Tất cả</a>
+
+    @foreach (var loaiVpp in Model)
+    {
+        @* Thẻ <a> bây giờ chính là item *@
+        <a class="vpp-sub-menu__item"
+           asp-controller="VanPhongPham"
+           asp-action="Index"
+           asp-route-id="@loaiVpp.Id">
+            @loaiVpp.TenLoaiVpp
+        </a>
+    }
+</div>

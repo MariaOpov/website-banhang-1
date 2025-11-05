@@ -1,0 +1,43 @@
+﻿@model _FHS_Library_Management.Models.SanPhamVpp
+
+@{
+    ViewData["Title"] = "Xác nhận Xóa Sản phẩm";
+}
+
+<h1>Xác nhận Xóa</h1>
+<h3 style="color: red;">Bạn có chắc chắn muốn xóa sản phẩm này không?</h3>
+
+<div>
+    <h4>Sản phẩm Văn phòng phẩm</h4>
+    <hr />
+    <dl style="max-width: 500px;">
+        <dt>Tên Sản phẩm:</dt>
+        <dd>@Html.DisplayFor(model => model.TenSpvpp)</dd>
+
+        <dt>Mã:</dt>
+        <dd>@Html.DisplayFor(model => model.Idspvpp)</dd>
+
+        <dt>Giá:</dt>
+        <dd>@Model.GiaSpvpp.ToString("N0") VNĐ</dd>
+
+        <dt>Loại VPP:</dt>
+        <dd>@Html.DisplayFor(model => model.IdloaiVppNavigation.TenLoaiVpp)</dd>
+
+        <dt>Thương hiệu:</dt>
+        <dd>@Html.DisplayFor(model => model.ThuongHieu.TenThuongHieu)</dd>
+
+        @* Hiển thị ảnh (nếu có) *@
+        @if (!string.IsNullOrEmpty(Model.HinhAnhSpvpp))
+        {
+            <dt>Hình ảnh:</dt>
+            <dd><img src="/images/product-images/@Model.HinhAnhSpvpp" style="max-width: 150px;" alt="Ảnh sản phẩm" /></dd>
+        }
+    </dl>
+
+    <form asp-action="Delete">
+        @* Input ẩn chứa ID *@
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa vĩnh viễn" style="background-color: red; color: white; padding: 10px 15px;" /> |
+        <a asp-action="Index">Hủy</a>
+    </form>
+</div>

@@ -1,0 +1,68 @@
+﻿@using _FHS_Library_Management.Models
+@model IEnumerable<HoaDon>
+
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+}
+
+<h1>Quản lý Đơn hàng</h1>
+<p>Nơi bạn xem và duyệt các đơn hàng mới.</p>
+<div style="margin-bottom: 20px;">
+    <a asp-action="ExportToExcel"
+       style="text-decoration: none; padding: 8px 12px; background-color: #1d6f42; color: white; border-radius: 4px;">
+        Xuất Excel (Đơn đã duyệt)
+    </a>
+</div>
+<table style="width: 100%; border-collapse: collapse;">
+    <thead style="background-color: #f0f0f0;">
+        <tr>
+            <th style="border: 1px solid #ddd; padding: 8px;">Mã ĐH</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Người đặt</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Ngày đặt</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Tổng tiền</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Trạng thái</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var donHang in Model)
+        {
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">@donHang.Id</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    @donHang.Account?.TenNguoiDung 
+                    (@donHang.Account?.Gmail) 
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@donHang.NgayDatHang.ToString("dd/MM/yyyy HH:mm")</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@donHang.TongTien.ToString("N0") VNĐ</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@donHang.TrangThai</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    @if (donHang.TrangThai == "Chờ xử lý")
+                    {
+                        <form asp-action="ApproveOrder" asp-route-id="@donHang.Id" method="post" style="display: inline-block; margin-right: 5px;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" style="background-color: #28a745; color: white; border: none; cursor: pointer; padding: 5px 10px; border-radius: 4px;">
+                                Duyệt
+                            </button>
+                        </form>
+
+                        <form asp-action="RejectOrder" asp-route-id="@donHang.Id" method="post" style="display: inline-block;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" style="background-color: #dc3545; color: white; border: none; cursor: pointer; padding: 5px 10px; border-radius: 4px;">
+                                Từ chối
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>Đã xử lý</span>
+                    }
+
+                    @* Link xem Chi tiết đơn hàng *@
+                    <a asp-action="Details" asp-controller="Admin" asp-route-id="@donHang.Id">Xem chi tiết</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

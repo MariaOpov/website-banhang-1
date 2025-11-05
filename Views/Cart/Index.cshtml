@@ -1,0 +1,74 @@
+﻿@using _FHS_Library_Management.Models
+@model List<CartItemViewModel>
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<h1>Giỏ hàng của bạn</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Giỏ hàng của bạn đang trống.</p>
+    <a asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a>
+}
+else
+{
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid #333;">
+                <th style="padding: 10px; text-align: left;">Sản phẩm</th>
+                <th style="padding: 10px; text-align: left;"></th>
+                <th style="padding: 10px; text-align: right;">Giá</th>
+                <th style="padding: 10px; text-align: center;">Số lượng</th>
+                <th style="padding: 10px; text-align: right;">Tổng cộng</th>
+                <th style="padding: 10px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px;">
+                        @if (!string.IsNullOrEmpty(item.ProductImage))
+                        {
+                            <img src="/images/product-images/@item.ProductImage" alt="@item.ProductName" style="width: 80px; height: 80px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <img src="/images/product-images/default_product_img.jpg" alt="Ảnh mặc định" style="width: 80px; height: 80px; object-fit: cover;" />
+                        }
+                    </td>
+                    <td style="padding: 10px;">
+                        <strong>@item.ProductName</strong>
+                        <br />
+                        <small>Loại: @item.ProductType</small>
+                    </td>
+                    <td style="padding: 10px; text-align: right;">@item.Price.ToString("N0") VNĐ</td>
+                    <td style="padding: 10px; text-align: center;">
+                        @item.Quantity
+                    </td>
+                    <td style="padding: 10px; text-align: right;">@item.TotalPrice.ToString("N0") VNĐ</td>
+                    <td style="padding: 10px; text-align: center;">
+                        <a asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" asp-route-productType="@item.ProductType" style="color: red; text-decoration: none;">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr style="border-top: 2px solid #333; font-weight: bold;">
+                <td colspan="4" style="padding: 10px; text-align: right;">Tổng cộng:</td>
+                <td style="padding: 10px; text-align: right; color: #dc3545;">
+                    @Model.Sum(item => item.TotalPrice).ToString("N0") VNĐ
+                </td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+        <a asp-controller="Home" asp-action="Index" style="text-decoration: none; padding: 10px 15px; background-color: #6c757d; color: white;">Tiếp tục mua sắm</a>
+
+        <a asp-controller="Order" asp-action="Checkout" style="text-decoration: none; padding: 10px 15px; background-color: #28a745; color: white;">Tiến hành Đặt hàng</a>
+    </div>
+}

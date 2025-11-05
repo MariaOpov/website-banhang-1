@@ -1,0 +1,61 @@
+﻿@model IEnumerable<_FHS_Library_Management.Models.Sach>
+
+@{
+    ViewData["Title"] = "Danh sách Sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/product-management.css" rel="stylesheet" />
+
+<h1 class="page-title">Danh sách Sách</h1>
+
+<div class="actions">
+    <a asp-action="Create" class="btn-create">＋ Thêm sách mới</a>
+</div>
+
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>Mã Sách</th>
+            <th>Tên Sách</th>
+            <th>Giá (₫)</th>
+            <th>Hình Ảnh</th>
+            <th>Mô Tả</th>
+            <th>Trọng Lượng (g)</th>
+            <th>Nhà Xuất Bản</th>
+            <th>Tác Giả</th>
+            <th>Thể Loại</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaSach</td>
+                <td>@item.TenSach</td>
+                <td>@item.GiaBan.ToString("N0")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.HinhAnh))
+                    {
+                        <img src="@Url.Content("~/images/sach-images/" + item.HinhAnh)" class="product-img" alt="@item.TenSach" />
+                    }
+                    else
+                    {
+                        <img src="@Url.Content("~/images/sach-images/default_book_img.jpg")" class="product-img" alt="No image" />
+                    }
+                </td>
+                <td class="desc">@item.MoTa</td>
+                <td>@item.TrongLuong</td>
+                <td>@item.NhaXuatBan?.TenNxb</td>
+                <td>@item.TacGia?.TenTacGia</td>
+                <td>@item.TheLoai?.TenTheLoai</td>
+                <td class="actions-cell">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-edit">Sửa</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn-details">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-delete">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

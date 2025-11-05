@@ -1,0 +1,120 @@
+﻿body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f6f8fb;
+    margin: 0;
+    padding: 0;
+}
+
+.page-title {
+    text-align: center;
+    margin: 25px 0;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+.actions {
+    text-align: right;
+    margin: 10px 50px;
+}
+
+.btn-create {
+    text-decoration: none;
+    background-color: #0078d7;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+    .btn-create:hover {
+        background-color: #005fa3;
+    }
+
+.custom-table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+    .custom-table thead {
+        background-color: #0078d7;
+        color: white;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+
+    .custom-table th, .custom-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .custom-table tr:hover {
+        background-color: #f2f8ff;
+    }
+
+    .custom-table .desc {
+        text-align: left;
+        max-width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.no-img {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Nút thao tác */
+.actions-cell a {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 2px;
+    transition: all 0.2s ease;
+}
+
+.btn-edit {
+    background: #ffd700;
+    color: #222;
+}
+
+    .btn-edit:hover {
+        background: #f3c300;
+    }
+
+.btn-details {
+    background: #4caf50;
+    color: white;
+}
+
+    .btn-details:hover {
+        background: #449d48;
+    }
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+}
+
+    .btn-delete:hover {
+        background: #c0392b;
+    }

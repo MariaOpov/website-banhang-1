@@ -1,0 +1,38 @@
+﻿@model _FHS_Library_Management.Models.Sach
+
+@{
+    ViewData["Title"] = "Xác nhận Xóa Sách";
+}
+
+<h1>Xác nhận Xóa</h1>
+<h3 style="color: red;">Bạn có chắc chắn muốn xóa cuốn sách này không?</h3>
+
+<div>
+    <h4>Sách</h4>
+    <hr />
+    <dl style="max-width: 500px;">
+        <dt>Tên Sách:</dt>
+        <dd>@Html.DisplayFor(model => model.TenSach)</dd>
+
+        <dt>Mã:</dt>
+        <dd>@Html.DisplayFor(model => model.MaSach)</dd>
+
+        <dt>Tác giả:</dt>
+        <dd>@Html.DisplayFor(model => model.TacGia.TenTacGia)</dd>
+
+        <dt>Thể loại:</dt>
+        <dd>@Html.DisplayFor(model => model.TheLoai.TenTheLoai)</dd>
+
+        @if (!string.IsNullOrEmpty(Model.HinhAnh))
+        {
+            <dt>Hình ảnh:</dt>
+            <dd><img src="/images/product-images/@Model.HinhAnh" style="max-width: 150px;" alt="Ảnh bìa sách" /></dd>
+        }
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa vĩnh viễn" style="background-color: red; color: white; padding: 10px 15px;" /> |
+        <a asp-action="Index">Hủy</a>
+    </form>
+</div>

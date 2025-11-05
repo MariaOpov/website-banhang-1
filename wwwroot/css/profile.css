@@ -1,0 +1,34 @@
+﻿.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.title {
+    text-align: center;
+}
+
+.profile-container {
+    width: 50%;
+    background-color: aliceblue;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.profile-img-container {
+    width: 50%;
+}
+
+.profile-img {
+    width: 100%;
+}
+
+.profile-info-container {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.profile-name, .profile-description, .profile-create-date {
+    width: 100%;
+}

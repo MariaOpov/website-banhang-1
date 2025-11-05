@@ -1,0 +1,142 @@
+﻿@using _FHS_Library_Management.Models;
+@model Sach;
+@{
+    ViewData["Title"] = Model.TenSach; 
+}
+<link href="~/css/product-details.css" rel="stylesheet" asp-append-version="true" />
+
+<h1 style="text-align: center">Thông tin chi tiết</h1>
+
+<div class="product-information-page">
+    <div class="product-container">
+        <div class="product-image-container">
+            @* 3. Đổi thuộc tính ảnh (HinhAnh) *@
+            @if (!string.IsNullOrEmpty(Model.HinhAnh))
+            {
+                <img class="product-img" src="/images/product-images/@Model.HinhAnh" alt="@Model.TenSach" />
+            }
+            else
+            {
+                <img class="product-img" src="/images/product-images/default_product_img.jpg" alt="Ảnh sách mặc định" />
+            }
+        </div>
+        <div class="product-promotion">
+            <h3>Ưu đãi của Fahasa</h3>
+            @* 4. Đổi thuộc tính giá (GiaBan) *@
+            @if (Model.GiaBan < 100000)
+            {
+                <p>Miễn phí giao hàng toàn quốc</p>
+            }
+            else
+            {
+                <p>Hỗ trợ giảm giá cho lần mua hàng đầu tiên</p>
+            }
+
+            @* 5. Đổi sang ChiTietSach *@
+            @if (Model.ChiTietSach?.DanhGia > 3)
+            {
+                <p>Sản phẩm được đánh giá cao</p>
+            }
+            else
+            {
+                <p>Sản phẩm được tin dùng</p>
+            }
+        </div>
+    </div>
+    <div class="product-main-information">
+        <strong class="product-name">@Model.TenSach</strong> @* 6. Đổi TenSach *@
+        <div>
+            <div class="product-information">
+                <div>
+                    <p class="product-brand">
+                        @* 7. Đổi sang Tác giả *@
+                        Tác giả: <span class="product-brand-name">@Model.TacGia?.TenTacGia</span>
+                    </p>
+                    <p class="product-manufacturer">
+                        @* 8. Đổi sang Nhà xuất bản *@
+                        Nhà xuất bản: <span class="product-manufacturer-name">@Model.NhaXuatBan?.TenNxb</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="product-sold">
+                        @* 9. Đổi sang ChiTietSach *@
+                        Số lượng đã bán: <span class="product-sold-numbers">@(Model.ChiTietSach?.SoLuongDaBan ?? 0)</span>
+                    </p>
+                    <p class="product-post-date">
+                        @* 10. Đổi sang ChiTietSach *@
+                        Năm đăng tải: <span class="product-post-year">@Model.ChiTietSach?.NgayPhatHanh?.Year</span>
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <p class="product-price">@Model.GiaBan.ToString("N0") VNĐ</p> @* 11. Đổi GiaBan *@
+                @if (Model.GiaBan < 100000)
+                {
+                    <p class="product-delivery-promotion">Khuyến mãi giao hàng miễn phí toàn quốc với đơn hàng dưới 100.000 VNĐ</p>
+                }
+            </div>
+            <div>
+                <h3>Thông tin chính:</h3>
+                <table class="product-info-table">
+                    <tbody>
+                        <tr>
+                            <td><strong>Mã sách:</strong></td>
+                            <td>@Model.MaSach</td> @* 12. Đổi MaSach *@
+                        </tr>
+                        <tr>
+                            <td><strong>Thể loại:</strong></td>
+                            <td>@Model.TheLoai?.TenTheLoai</td> @* 13. Đổi TheLoai *@
+                        </tr>
+                        <tr>
+                            <td><strong>Tác giả:</strong></td>
+                            <td>@Model.TacGia?.TenTacGia</td> @* 14. Đổi TacGia *@
+                        </tr>
+                        <tr>
+                            <td><strong>Nhà xuất bản:</strong></td>
+                            <td>@Model.NhaXuatBan?.TenNxb</td> @* 15. Đổi NhaXuatBan *@
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày phát hành:</strong></td>
+                            <td>@Model.ChiTietSach?.NgayPhatHanh?.ToString("dd/MM/yyyy")</td> @* 16. Đổi sang ChiTietSach *@
+                        </tr>
+                        <tr>
+                            <td><strong>Trọng lượng:</strong></td>
+                            <td>@Model.TrongLuong</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Số trang:</strong></td>
+                            <td>@(Model.ChiTietSach?.SoTrang ?? 0)</td> @* 17. Thêm SoTrang *@
+                        </tr>
+                        <tr>
+                            <td><strong>Loại bìa:</strong></td>
+                            <td>@(Model.ChiTietSach?.LoaiBia ?? "N/A")</td> @* 18. Thêm LoaiBia *@
+                        </tr>
+                        <tr>
+                            <td><strong>Đánh giá:</strong></td>
+                            <td>@(Model.ChiTietSach?.DanhGia ?? 0) / 5</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Mô tả sản phẩm:</h3>
+                <div>
+                    <p>@Model.MoTa</p> @* 19. Đổi MoTa *@
+                </div>
+
+                <div>
+                    <div class="add-to-cart-form" style="margin-top: 20px;">
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            <input type="hidden" name="productType" value="Sach" /> @* 20. Đổi productType thành "Sach" *@
+
+                            <button type="submit" class="add-to-cart-btn" style="padding: 10px 15px; background-color: #dc3545; color: white; border: none; cursor: pointer;">
+                                Thêm vào giỏ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

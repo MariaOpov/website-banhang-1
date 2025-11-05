@@ -1,0 +1,44 @@
+﻿@* File: Views/Account/Login.cshtml *@
+@model _FHS_Library_Management.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<h1>Đăng nhập</h1>
+<hr />
+
+<div style="max-width: 400px;">
+    @* Form sẽ gửi dữ liệu đến action "Login" [POST] *@
+    <form asp-action="Login" method="post">
+        @* Hiển thị lỗi validation chung *@
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        <div style="margin-bottom: 10px;">
+            <label asp-for="Gmail"></label>
+            <input asp-for="Gmail" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="Gmail" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="Password">Mật khẩu</label>
+            <input asp-for="Password" type="password" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="Password" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>
+                <input asp-for="RememberMe" type="checkbox" /> @Html.DisplayNameFor(m => m.RememberMe)
+            </label>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <input type="submit" value="Đăng nhập" style="padding: 10px 15px;" />
+        </div>
+    </form>
+</div>
+
+@* Kích hoạt validation phía client *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

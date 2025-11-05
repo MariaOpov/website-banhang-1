@@ -1,0 +1,49 @@
+﻿@* File: Views/Account/Register.cshtml *@
+@model _FHS_Library_Management.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<h1>Đăng ký tài khoản mới</h1>
+<hr />
+
+<div style="max-width: 400px;">
+    @* Form sẽ gửi dữ liệu đến action "Register" [POST] *@
+    <form asp-action="Register" method="post">
+        @* Hiển thị lỗi validation chung *@
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        <div style="margin-bottom: 10px;">
+            <label asp-for="Gmail"></label>
+            <input asp-for="Gmail" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="Gmail" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TenNguoiDung">Tên người dùng</label>
+            <input asp-for="TenNguoiDung" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TenNguoiDung" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="Password">Mật khẩu</label>
+            <input asp-for="Password" type="password" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="Password" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="ConfirmPassword">Xác nhận Mật khẩu</label>
+            <input asp-for="ConfirmPassword" type="password" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="ConfirmPassword" style="color: red;"></span>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <input type="submit" value="Đăng ký" style="padding: 10px 15px;" />
+        </div>
+    </form>
+</div>
+
+@* Kích hoạt validation phía client *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

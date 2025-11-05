@@ -1,0 +1,68 @@
+﻿/* Tổng thể trang */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 0;
+}
+
+.page-title {
+    text-align: center;
+    color: #333;
+    font-size: 2rem;
+    margin: 30px 0 10px;
+    letter-spacing: 1px;
+}
+
+.quanly-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Mỗi phần quản lý */
+.section {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+    .section:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+.section-title {
+    color: #0078d7;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-left: 5px solid #0078d7;
+    padding-left: 10px;
+}
+
+/* Nhóm liên kết */
+.link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.manage-link {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    background-color: #e9f1fb;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+
+    .manage-link:hover {
+        background-color: #0078d7;
+        color: white;
+        transform: translateX(5px);
+    }

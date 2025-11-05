@@ -1,0 +1,103 @@
+﻿@* 1. Đổi model thành ViewModel *@
+@model _FHS_Library_Management.Models.SanPhamVppViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Sản phẩm VPP";
+    // Layout sẽ được _ViewStart.cshtml xử lý
+}
+
+<h1>Chỉnh sửa</h1>
+<h4>Sản phẩm Văn phòng phẩm</h4>
+<hr />
+<div style="max-width: 500px;">
+    @* 2. THÊM enctype VÀ input ẩn Id *@
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        @* Input ẩn chứa ID của sản phẩm đang sửa *@
+        <input type="hidden" asp-for="Id" />
+
+        @* Các ô input/dropdown giống Create.cshtml *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TenSpvpp">Tên Sản Phẩm</label>
+            <input asp-for="TenSpvpp" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TenSpvpp" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="GiaSpvpp">Giá</label>
+            <input asp-for="GiaSpvpp" type="number" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="GiaSpvpp" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="IdloaiVpp">Loại VPP</label>
+            <select asp-for="IdloaiVpp" asp-items="ViewBag.IdloaiVpp" style="width: 100%; padding: 5px;"><option value="">-- Chọn --</option></select>
+            <span asp-validation-for="IdloaiVpp" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="ThuongHieuId">Thương Hiệu</label>
+            <select asp-for="ThuongHieuId" asp-items="ViewBag.ThuongHieuId" style="width: 100%; padding: 5px;"><option value="">-- Chọn --</option></select>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="NhaSanXuatId">Nhà Sản Xuất</label>
+            <select asp-for="NhaSanXuatId" asp-items="ViewBag.NhaSanXuatId" style="width: 100%; padding: 5px;"><option value="">-- Chọn --</option></select>
+        </div>
+
+        @* Các input/dropdown cho Chi Tiết *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="MauSacId">Màu Sắc</label>
+            <select asp-for="MauSacId" asp-items="ViewBag.MauSacId" style="width: 100%; padding: 5px;"><option value="">-- Chọn --</option></select>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="ChatLieuId">Chất Liệu</label>
+            <select asp-for="ChatLieuId" asp-items="ViewBag.ChatLieuId" style="width: 100%; padding: 5px;"><option value="">-- Chọn --</option></select>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="DanhGiaSpvpp">Đánh giá (1-5 sao)</label>
+            <input asp-for="DanhGiaSpvpp" type="number" min="1" max="5" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="DanhGiaSpvpp" style="color: red;"></span>
+        </div>
+
+        @* 3. HIỂN THỊ ẢNH HIỆN TẠI (NẾU CÓ) *@
+        @if (ViewBag.CurrentHinhAnh != null)
+        {
+            <div style="margin-bottom: 10px;">
+                <label>Ảnh hiện tại:</label><br />
+                <img src="/images/product-images/@ViewBag.CurrentHinhAnh" style="max-width: 150px; max-height: 150px;" alt="Ảnh hiện tại" />
+            </div>
+        }
+
+        @* 4. Ô Upload Ảnh Mới *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="ImageFile">Chọn ảnh mới (để thay đổi)</label>
+            <input asp-for="ImageFile" type="file" style="width: 100%;" />
+            <span asp-validation-for="ImageFile" style="color: red;"></span>
+        </div>
+
+        @* Các ô còn lại (MoTa, TrongLuong) *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="MoTaSpvpp">Mô Tả</label>
+            <textarea asp-for="MoTaSpvpp" style="width: 100%; padding: 5px;"></textarea>
+            <span asp-validation-for="MoTaSpvpp" style="color: red;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TrongLuongSpvpp">Trọng Lượng (gam)</label>
+            <input asp-for="TrongLuongSpvpp" type="number" step="0.01" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TrongLuongSpvpp" style="color: red;"></span>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <input type="submit" value="Lưu thay đổi" style="padding: 10px 15px;" />
+        </div>
+    </form>
+</div>
+
+<div style="margin-top: 20px;">
+    <a asp-action="Index">Quay lại danh sách</a>
+</div>
+
+@* Kích hoạt validation phía client (nếu chưa có trong _Layout) *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

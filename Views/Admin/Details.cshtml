@@ -1,0 +1,90 @@
+﻿@model _FHS_Library_Management.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Chi tiết Đơn hàng #" + Model.Id;
+}
+
+<h1>Chi tiết Đơn hàng #@Model.Id</h1>
+
+<div style="display: flex; justify-content: space-between;">
+    @* CỘT 1: THÔNG TIN KHÁCH HÀNG VÀ GIAO HÀNG *@
+    <div style="width: 48%;">
+        <h3>Thông tin Khách hàng</h3>
+        <table class="product-info-table">
+            <tr>
+                <td><strong>Mã KH:</strong></td>
+                <td>@Model.Account?.IdnguoiDung</td>
+            </tr>
+            <tr>
+                <td><strong>Tên KH:</strong></td>
+                <td>@Model.Account?.TenNguoiDung</td>
+            </tr>
+            <tr>
+                <td><strong>Email:</strong></td>
+                <td>@Model.Account?.Gmail</td>
+            </tr>
+        </table>
+
+        <h3 style="margin-top: 20px;">Thông tin Giao hàng</h3>
+        <table class="product-info-table">
+            <tr>
+                <td><strong>Người nhận:</strong></td>
+                <td>@Model.HoTenNguoiNhan</td>
+            </tr>
+            <tr>
+                <td><strong>Địa chỉ:</strong></td>
+                <td>@Model.DiaChiGiaoHang</td>
+            </tr>
+            <tr>
+                <td><strong>SĐT:</strong></td>
+                <td>@Model.SoDienThoai</td>
+            </tr>
+            <tr>
+                <td><strong>Trạng thái:</strong></td>
+                <td><strong style="color: @(Model.TrangThai == "Đã duyệt" ? "green" : (Model.TrangThai == "Đã hủy" ? "red" : "#ffc107"))">@Model.TrangThai</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    @* CỘT 2: CHI TIẾT SẢN PHẨM *@
+    <div style="width: 48%;">
+        <h3>Các sản phẩm trong đơn</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead style="background-color: #f0f0f0;">
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px;">Mã SP</th>
+                    <th style="border: 1px solid #ddd; padding: 8px;">Loại</th>
+                    <th style="border: 1px solid #ddd; padding: 8px;">SL</th>
+                    <th style="border: 1px solid #ddd; padding: 8px;">Đơn giá</th>
+                    <th style="border: 1px solid #ddd; padding: 8px;">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ChiTietHoaDons)
+                {
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px;">
+                            @item.SanPhamId
+                            @* (Tạm thời hiển thị ID, cần logic phức tạp hơn để hiện tên) *@
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">@item.LoaiSanPham</td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">@item.SoLuong</td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">@item.DonGia.ToString("N0") VNĐ</td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">@((item.SoLuong * item.DonGia).ToString("N0")) VNĐ</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr style="border-top: 2px solid #333; font-weight: bold;">
+                    <td colspan="4" style="padding: 10px; text-align: right;">TỔNG TIỀN ĐƠN HÀNG:</td>
+                    <td style="padding: 10px; text-align: left; color: #dc3545;">
+                        @Model.TongTien.ToString("N0") VNĐ
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<hr />
+<a asp-action="Index">Quay lại danh sách đơn hàng</a>

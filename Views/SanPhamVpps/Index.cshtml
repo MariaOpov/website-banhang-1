@@ -1,0 +1,62 @@
+﻿@model IEnumerable<_FHS_Library_Management.Models.SanPhamVpp>
+
+@{
+    ViewData["Title"] = "Danh sách Văn phòng phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/product-management.css" rel="stylesheet" />
+
+<h1 class="page-title">Danh sách Văn phòng phẩm</h1>
+
+<div class="actions">
+    <a asp-action="Create" class="btn-create">＋ Thêm sản phẩm mới</a>
+</div>
+
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá (₫)</th>
+            <th>Hình ảnh</th>
+            <th>Mô tả</th>
+            <th>Trọng lượng (g)</th>
+            <th>Loại</th>
+            <th>Nhà SX</th>
+            <th>Thương hiệu</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Idspvpp</td>
+                <td>@item.TenSpvpp</td>
+                <td>@item.GiaSpvpp.ToString("N0")</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.HinhAnhSpvpp))
+                    {
+                        <img src="@Url.Content("~/images/product-images/" + item.HinhAnhSpvpp)" class="product-img" />
+                    }
+                    else
+                    {
+                        <img src="@Url.Content("~/images/product-images/default_product_img.jpg")" class="product-img" alt="No image" />
+                    }
+
+                </td>
+                <td class="desc">@item.MoTaSpvpp</td>
+                <td>@item.TrongLuongSpvpp</td>
+                <td>@item.IdloaiVppNavigation?.Id</td>
+                <td>@item.NhaSanXuat?.Id</td>
+                <td>@item.ThuongHieu?.Id</td>
+                <td class="actions-cell">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-edit">Sửa</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn-details">Chi tiết</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-delete">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,129 @@
+﻿@using _FHS_Library_Management.Models;
+@model SanPhamVpp;
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/css/product-details.css" rel="stylesheet" asp-append-version="true" />
+
+<h1 style="text-align: center">Thông tin chi tiết</h1>
+
+<div class="product-information-page">
+    <div class="product-container">
+        <div class="product-image-container">
+            <img class="product-img" src="/images/product-images/@Model.HinhAnhSpvpp" alt="@Model.TenSpvpp" />
+        </div>
+        <div class="product-promotion">
+            <h3>Ưu đãi của Fahasa</h3>
+            @if(Model.GiaSpvpp < 100000)
+            {
+                <p>Miễn phí giao hàng toàn quốc</p>
+            } 
+            else
+            {
+                <p>Hỗ trợ giảm giá cho lần mua hàng đầu tiên</p>    
+            }
+            @if(Model.ChiTietSanPhamVpp?.DanhGiaSpvpp > 3)
+            {
+                <p>Sản phẩm được đánh giá cao</p>
+            }
+            else
+            {
+                <p>Sản phẩm được tin dùng</p>
+            }
+        </div>
+    </div>
+    <div class="product-main-information">
+        <strong class="product-name">@Model.TenSpvpp</strong>
+        <div>
+            <div class="product-information">
+                <div>
+                    <p class="product-brand">
+                        Tên thương hiệu: <span class="product-brand-name">@Model.ThuongHieu?.TenThuongHieu</span>
+                    </p>
+                    <p class="product-manufacturer">
+                        Nhà sản xuất: <span class="product-manufacturer-name">@Model.NhaSanXuat?.TenNsx</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="product-sold">
+                        Số lượng đã bán: <span class="product-sold-numbers">@Model.ChiTietSanPhamVpp?.SoLuongDaBanSpvpp</span>
+                    </p>
+                    <p class="product-post-date">
+                        Năm đăng tải: <span class="product-post-year">@Model.ChiTietSanPhamVpp?.NgayDangSpvpp?.Year</span>
+                    </p>
+                </div>
+            </div>
+           
+            <div>
+                <p class="product-price">@Model.GiaSpvpp VNĐ</p>
+                @if(Model.GiaSpvpp < 100000)
+                {
+                    <p class="product-delivery-promotion">Khuyến mãi giao hàng miễn phí toàn quốc với đơn hàng dưới 100.000 VNĐ</p>
+                }
+            </div>
+            <div>
+                <h3>
+                    Thông tin chính:
+                </h3>
+
+                <table class="product-info-table">
+                    <tbody>
+                        <tr>
+                            <td><strong>Mã sản phẩm:</strong></td>
+                            <td>@Model.Idspvpp</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tên thương hiệu:</strong></td>
+                            <td>@Model.ThuongHieu?.TenThuongHieu</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nhà sản xuất:</strong></td>
+                            <td>@Model.NhaSanXuat?.TenNsx</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày đăng:</strong></td>
+                            <td>@Model.ChiTietSanPhamVpp?.NgayDangSpvpp?.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trọng lượng:</strong></td>
+                            <td>@Model.TrongLuongSpvpp</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Màu sắc:</strong></td>
+                            <td>@Model.ChiTietSanPhamVpp?.MauSac?.TenMauSac</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chất liệu:</strong></td>
+                            <td>@Model.ChiTietSanPhamVpp?.ChatLieu?.TenChatLieu</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Đánh giá:</strong></td>
+                            <td>@Model.ChiTietSanPhamVpp?.DanhGiaSpvpp</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>
+                    Mô tả sản phẩm:
+                </h3>
+                <div>
+                    <p>@Model.MoTaSpvpp</p>
+                </div>
+
+                <div>
+                    <div class="add-to-cart-form" style="margin-top: 20px;">
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+                            <input type="hidden" name="productType" value="VPP" />
+
+                            <button type="submit" class="add-to-cart-btn" style="padding: 10px 15px; background-color: #dc3545; color: white; border: none; cursor: pointer;">
+                                Thêm vào giỏ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

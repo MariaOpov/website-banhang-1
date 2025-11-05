@@ -1,0 +1,43 @@
+﻿@using _FHS_Library_Management.Models
+@model HoaDon
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<h1>Đặt hàng thành công!</h1>
+<p>Cảm ơn bạn đã mua hàng. Đơn hàng của bạn đã được ghi nhận.</p>
+<hr />
+
+@if (Model != null)
+{
+    <h4>Thông tin đơn hàng</h4>
+    <dl>
+        <dt>Mã đơn hàng:</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Ngày đặt:</dt>
+        <dd>@Model.NgayDatHang.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt>Tổng tiền:</dt>
+        <dd>@Model.TongTien.ToString("N0") VNĐ</dd>
+
+        <dt>Địa chỉ giao hàng:</dt>
+        <dd>@Model.DiaChiGiaoHang</dd>
+    </dl>
+
+    @* (Tùy chọn) Hiển thị chi tiết sản phẩm đã mua *@
+    <h5>Các sản phẩm đã đặt:</h5>
+    <ul>
+        @foreach (var item in Model.ChiTietHoaDons)
+        {
+            <li>
+                Sản phẩm ID: @item.SanPhamId (@item.LoaiSanPham) - Số lượng: @item.SoLuong - Đơn giá: @item.DonGia.ToString("N0") VNĐ
+                @* (Bạn cần JOIN thêm để lấy tên sản phẩm nếu muốn) *@
+            </li>
+        }
+    </ul>
+}
+
+<hr />
+<a asp-controller="Home" asp-action="Index">Quay về trang chủ</a>

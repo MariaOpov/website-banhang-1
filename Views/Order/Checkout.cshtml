@@ -1,0 +1,67 @@
+﻿@using _FHS_Library_Management.Models
+@model CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Thanh toán Đơn hàng";
+    decimal totalAmount = Model.CartItems.Sum(item => item.TotalPrice);
+}
+
+<h1>Xác nhận Đơn hàng và Thanh toán</h1>
+
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+
+    <div style="width: 48%;">
+        <h4>Thông tin giao hàng</h4>
+        <form asp-action="Checkout" method="post">
+            <div style="margin-bottom: 10px;">
+                <label asp-for="OrderInfo.HoTenNguoiNhan"></label>
+                <input asp-for="OrderInfo.HoTenNguoiNhan" style="width: 100%; padding: 5px;" />
+                <span asp-validation-for="OrderInfo.HoTenNguoiNhan" style="color: red;"></span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label asp-for="OrderInfo.DiaChiGiaoHang"></label>
+                <input asp-for="OrderInfo.DiaChiGiaoHang" style="width: 100%; padding: 5px;" />
+                <span asp-validation-for="OrderInfo.DiaChiGiaoHang" style="color: red;"></span>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label asp-for="OrderInfo.SoDienThoai"></label>
+                <input asp-for="OrderInfo.SoDienThoai" style="width: 100%; padding: 5px;" />
+                <span asp-validation-for="OrderInfo.SoDienThoai" style="color: red;"></span>
+            </div>
+
+            @Html.AntiForgeryToken()
+
+            <div style="margin-top: 20px;">
+                <input type="submit" value="Xác nhận Đặt hàng" style="padding: 10px 15px; background-color: #28a745; color: white; border: none; cursor: pointer;" />
+            </div>
+        </form>
+    </div>
+
+    <div style="width: 48%; background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
+        <h4>Tóm tắt Đơn hàng</h4>
+        <hr />
+        @foreach (var item in Model.CartItems)
+        {
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                <div>
+                    <strong>@item.ProductName</strong> (x @item.Quantity)
+                </div>
+                <div>
+                    @item.TotalPrice.ToString("N0") VNĐ
+                </div>
+            </div>
+        }
+        <hr style="border-style: dashed;" />
+        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2em;">
+            <span>Tổng cộng:</span>
+            <span style="color: #dc3545;">@totalAmount.ToString("N0") VNĐ</span>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

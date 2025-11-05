@@ -1,0 +1,27 @@
+﻿@using _FHS_Library_Management.Models
+@* 1. Đổi Model thành TheLoaiSach *@
+@model IEnumerable<TheLoaiSach>
+
+<link rel="stylesheet" href="~/css/menu-type.css" asp-append-version="true" />
+
+@* Giữ nguyên tên class CSS để dùng chung style *@
+<div class="vpp-sub-menu">
+
+    @* 2. Sửa link "Tất cả" trỏ về SachController *@
+    <a class="vpp-sub-menu__item"
+       asp-controller="Sach"
+       asp-action="Index"
+       asp-route-id="">Tất cả Sách</a>
+
+    @* 3. Lặp qua Model (TheLoaiSach) *@
+    @foreach (var theLoai in Model)
+    {
+        <a class="vpp-sub-menu__item"
+           asp-controller="Sach"
+           asp-action="Index"
+           asp-route-id="@theLoai.Id">
+            @* 5. Dùng ID của thể loại *@
+            @theLoai.TenTheLoai @* 6. Dùng Tên thể loại *@
+        </a>
+    }
+</div>

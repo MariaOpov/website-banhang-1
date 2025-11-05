@@ -1,0 +1,94 @@
+﻿@using Microsoft.AspNetCore.Http; 
+@using System.Text.Json 
+@using _FHS_Library_Management.Models 
+@using System.Linq 
+@{
+    var cartJson = Context.Session.GetString("Cart");
+    int cartItemCount = 0;
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        try
+        {
+            var cart = JsonSerializer.Deserialize<List<CartItemViewModel>>(cartJson);
+            cartItemCount = cart.Sum(item => item.Quantity);
+        }
+        catch
+        {
+            cartItemCount = 0; 
+        }
+    }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"] - FAHASA</title>
+    <link href="~/css/headerpage.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <header class="pageHeader">
+        <div style="width: 100%; display: flex;">
+            <div class="logo-container">
+                <img class="logo" src="~/images/logo/fahasa.png" />
+            </div>
+            <div class="account-selection-bar">
+                <div>
+                    <a asp-controller="Home" asp-action="Index">Trang Chủ</a>
+                </div>
+                <div class="cart-summary" style="margin-right: 15px;">
+                    <a asp-controller="Cart" asp-action="Index">🛒 Giỏ hàng (@cartItemCount)</a>
+                </div>
+                <div class="account-section">
+                    @* Kiểm tra xem Session có UserId không *@
+                    @if (Context.Session.GetString("UserId") != null)
+                    {
+                        @* Đã đăng nhập *@
+                        <span style="margin-right: 15px;">Xin chào, @Context.Session.GetString("Username")!</span>
+                        <a asp-controller="Home" asp-action="Hello" style="margin-right: 10px;">Hello Page</a>
+                        <a asp-controller="Account" asp-action="Logout">Đăng Xuất</a>
+                    }
+                    else
+                    {
+                        @* Chưa đăng nhập *@
+                        <a asp-controller="Account" asp-action="Register" style="margin-right: 10px;">Đăng Ký</a>
+                        <a asp-controller="Account" asp-action="Login">Đăng Nhập</a>
+                    }
+                </div>
+                <div>
+                    @*thanh search bar o day*@
+                    @await Component.InvokeAsync("Search")
+                </div>
+            </div>
+            
+        </div>
+        <div>
+            @if (Context.Session.GetString("UserRole") == "Admin")
+            {
+                @await Html.PartialAsync("AdminManagement")
+            }
+            else
+            {
+                <div>Bạn không có quyền quản lý</div>
+            }
+        </div>
+    </header>
+    <div class="type-menu-selection">
+        @await Component.InvokeAsync("TypeMenu")
+    </div>
+    <hr />
+    <main class="main-page">
+
+        <div class="main-list-page">
+            @RenderBody()
+        </div>
+      
+    </main>
+    <hr />
+    <footer>
+        <p>&copy; @DateTime.Now.Year - FAHASA Bookstore</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

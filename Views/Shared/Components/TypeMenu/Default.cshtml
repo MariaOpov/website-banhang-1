@@ -1,0 +1,33 @@
+﻿@using _FHS_Library_Management.Models
+@model IEnumerable<LoaiSanPham>
+<link rel="stylesheet" href="~/css/menu-type.css" asp-append-version="true" />
+<div class="vpp-sub-menu">
+
+    @foreach (var loaiSP in Model)
+    {
+        @if (loaiSP.TenLoaiSp == "Văn phòng phẩm")
+        {
+            <a class="vpp-sub-menu__item"
+               asp-controller="VanPhongPham"
+               asp-action="Index">
+                @loaiSP.TenLoaiSp
+            </a>
+        }
+        else if (loaiSP.TenLoaiSp == "Sách")
+        {
+            <a class="vpp-sub-menu__item"
+               asp-controller="Sach"
+               asp-action="Index">
+                @loaiSP.TenLoaiSp
+            </a>
+        }
+        else
+        {
+            <a class="vpp-sub-menu__item"
+               asp-controller="Home"
+               asp-action="Index">
+                @loaiSP.TenLoaiSp
+            </a>
+        }
+    }
+</div>

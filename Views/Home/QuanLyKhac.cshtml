@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "QuanLyKhac";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="page-title">Quản lý khác</h1>
+<link href="~/css/type-management.css" rel="stylesheet" />
+<div class="quanly-container">
+    <div class="section">
+        <h2 class="section-title">Quản lý văn phòng phẩm</h2>
+        <div class="link-group">
+            <a asp-controller="LoaiVpphams" asp-action="Index" class="manage-link">Quản lý loại văn phòng phẩm</a>
+            <a asp-controller="MauSacs" asp-action="Index" class="manage-link">Quản lý màu sắc</a>
+            <a asp-controller="ChatLieux" asp-action="Index" class="manage-link">Quản lý chất liệu</a>
+            <a asp-controller="ThuongHieux" asp-action="Index" class="manage-link">Quản lý thương hiệu</a>
+            <a asp-controller="NhaSanXuats" asp-action="Index" class="manage-link">Quản lý nhà sản xuất</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Quản lý sách</h2>
+        <div class="link-group">
+            <a asp-controller="TheLoaiSaches" asp-action="Index" class="manage-link">Quản lý thể loại sách</a>
+            <a asp-controller="TacGiums" asp-action="Index" class="manage-link">Quản lý tác giả</a>
+            <a asp-controller="NhaXuatBans" asp-action="Index" class="manage-link">Quản lý nhà xuất bản</a>
+        </div>
+    </div>
+</div>
+

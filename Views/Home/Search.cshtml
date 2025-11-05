@@ -1,0 +1,102 @@
+﻿@model List<object>
+
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm";
+    var keyword = ViewBag.Keyword as string;
+}
+<link href="~/css/list-product.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="page-title">
+    <h1>Kết quả tìm kiếm cho: "@keyword"</h1>
+</div>
+
+<div class="list-product-container">
+    @if (Model == null || !Model.Any())
+    {
+        <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="product-container">
+                @if (item is SanPhamVpp vpp)
+                {
+                    <div class="product-card">
+                        @* Nhãn bán chạy / bình thường *@
+                        @if ((vpp.ChiTietSanPhamVpp?.SoLuongDaBanSpvpp ?? 0) > 350)
+                        {
+                            <div class="badge best-seller">🔥 Bán chạy</div>
+                        }
+                        else if ((vpp.ChiTietSanPhamVpp?.SoLuongDaBanSpvpp ?? 0) > 0)
+                        {
+                            <div class="badge normal">⭐ Bình thường</div>
+                        }
+
+                        @* Ảnh sản phẩm *@
+                        <div class="product-img-container">
+                            @if (!string.IsNullOrEmpty(vpp.HinhAnhSpvpp))
+                            {
+                                <img class="product-img" src="~/images/product-images/@vpp.HinhAnhSpvpp" alt="@vpp.TenSpvpp" />
+                            }
+                            else
+                            {
+                                <img class="product-img" src="~/images/product-images/default_product_img.jpg" alt="Ảnh sản phẩm mặc định" />
+                            }
+                        </div>
+
+                        @* Thông tin sản phẩm *@
+                        <div class="product-info">
+                            <p class="product-name">@vpp.TenSpvpp</p>
+                            <p class="product-price">@vpp.GiaSpvpp.ToString("N0") ₫</p>
+                            <p class="product-rate">@((vpp.ChiTietSanPhamVpp?.DanhGiaSpvpp ?? 0).ToString("0.0")) / 5</p>
+                        </div>
+
+                        @* Nút xem chi tiết *@
+                        <div class="product-footer">
+                            <a asp-controller="VanPhongPham" asp-action="Details" asp-route-id="@vpp.Id" class="btn-detail">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                }
+                else if (item is Sach sach)
+                {
+                    <div class="product-card">
+                        @* Nhãn bán chạy *@
+                        @if ((sach.ChiTietSach?.SoLuongDaBan ?? 0) > 350)
+                        {
+                            <div class="badge best-seller">🔥 Bán chạy</div>
+                        }
+                        else if ((sach.ChiTietSach?.SoLuongDaBan ?? 0) > 0)
+                        {
+                            <div class="badge normal">⭐ Bình thường</div>
+                        }
+
+                        <div class="product-img-container">
+                            @if (!string.IsNullOrEmpty(sach.HinhAnh))
+                            {
+                                <img class="product-img" src="~/images/product-images/@sach.HinhAnh" alt="@sach.TenSach" />
+                            }
+                            else
+                            {
+                                <img class="product-img" src="~/images/product-images/default_product_img.jpg" alt="Ảnh sản phẩm mặc định" />
+                            }
+                        </div>
+
+                        <div class="product-info">
+                            <p class="product-name">@sach.TenSach</p>
+                            <p class="product-author">👤 @(sach.TacGia?.TenTacGia ?? "Không rõ")</p>
+                            <p class="product-price">@sach.GiaBan.ToString("N0") ₫</p>
+                            <p class="product-rate">@((sach.ChiTietSach?.DanhGia ?? 0).ToString("0.0")) / 5</p>
+                        </div>
+
+                        <div class="product-footer">
+                            <a asp-controller="Sach" asp-action="Details" asp-route-id="@sach.Id" class="btn-detail">Xem chi tiết</a>
+                        </div>
+                    </div>
+                } 
+            </div>
+        }
+    }
+</div>

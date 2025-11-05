@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNetCore.Http; 
+@{
+    ViewData["Title"] = "Hello Page";
+    var username = Context.Session.GetString("Username"); // Lấy tên từ Session
+    Layout = "_Layout";
+
+}
+
+<h1>Trang Hello</h1>
+
+@if (username != null)
+{
+        <h2>Xin chào, @username!</h2>
+        <p>Đây là trang chỉ hiển thị khi bạn đã đăng nhập.</p>
+}
+else
+{
+        <p>Vui lòng đăng nhập để xem nội dung này.</p>
+        <a asp-controller="Account" asp-action="Login">Đi đến trang Đăng nhập</a>
+}

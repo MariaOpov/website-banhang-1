@@ -1,0 +1,78 @@
+﻿.product-information-page {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.product-container {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.product-image-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-img {
+    width: 50%;
+}
+
+.product-promotion {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.product-main-information {
+    width: 40%;
+}
+
+.product-name {
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.product-information {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-price {
+    width: 100%;
+    color: red;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.product-brand-name, .product-manufacturer-name, .product-sold-numbers, .product-post-year, .product-delivery-promotion {
+    font-weight: bold;
+}
+
+.product-info-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px;
+    margin-bottom: 50px;
+}
+
+    .product-info-table tr {
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-info-table td {
+        padding: 10px; 
+        vertical-align: top;
+    }
+
+       
+        .product-info-table td:first-child {
+            width: 300px; 
+            font-weight: 600; 
+            color: #555;
+        }

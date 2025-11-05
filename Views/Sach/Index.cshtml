@@ -1,0 +1,55 @@
+﻿@model IEnumerable<_FHS_Library_Management.Models.Sach>
+@using Microsoft.AspNetCore.Http;
+
+@{
+    ViewData["Title"] = "Fahasa - Sách";
+}
+
+<link href="~/css/list-product.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="page-title">
+    <h1>Danh mục Sách</h1>
+</div>
+
+<div>
+    @await Component.InvokeAsync("SachSubTypeMenu")
+</div>
+
+<div class="list-product-container">
+    @foreach (var item in Model)
+    {
+        <div class="product-card">
+            @* Nhãn bán chạy *@
+            @if ((item.ChiTietSach?.SoLuongDaBan ?? 0) > 350)
+            {
+                <div class="badge best-seller">🔥 Bán chạy</div>
+            }
+            else if ((item.ChiTietSach?.SoLuongDaBan ?? 0) > 0)
+            {
+                <div class="badge normal">⭐ Bình thường</div>
+            }
+
+            <div class="product-img-container">
+                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                {
+                    <img class="product-img" src="~/images/product-images/@item.HinhAnh" alt="@item.TenSach" />
+                }
+                else
+                {
+                    <img class="product-img" src="~/images/product-images/default_product_img.jpg" alt="Ảnh sản phẩm mặc định" />
+                }
+            </div>
+
+            <div class="product-info">
+                <p class="product-name">@item.TenSach</p>
+                <p class="product-author">👤 @(item.TacGia?.TenTacGia ?? "Không rõ")</p>
+                <p class="product-price">@item.GiaBan.ToString("N0") ₫</p>
+                <p class="product-rate">@((item.ChiTietSach?.DanhGia ?? 0).ToString("0.0")) / 5</p>
+            </div>
+
+            <div class="product-footer">
+                <a asp-controller="Sach" asp-action="Details" asp-route-id="@item.Id" class="btn-detail">Xem chi tiết</a>
+            </div>
+        </div>
+    }
+</div>

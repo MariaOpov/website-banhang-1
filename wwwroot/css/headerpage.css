@@ -1,0 +1,67 @@
+﻿.pageHeader {
+    width: 100%;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+}
+
+.header-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+    box-sizing: border-box;
+}
+
+.logo-container {
+    width: 15%;
+    min-width: 100px;
+}
+
+.logo {
+    width: 60%;
+    height: auto;
+}
+
+.account-selection-bar {
+    display: flex;
+    align-items: center;
+    column-gap: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin-left: 30px;
+}
+
+    .account-selection-bar a {
+        text-decoration: none;
+        color: #333;
+        transition: color 0.2s;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+        .account-selection-bar a:hover {
+            color: #007bff;
+        }
+
+
+.main-page {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 30px;
+}
+
+.sub-menu-bar {
+    width: 20%;
+    background-color: white;
+}
+
+.main-list-page {
+    width: 90%;
+    background-color: white;
+}
+
+
+

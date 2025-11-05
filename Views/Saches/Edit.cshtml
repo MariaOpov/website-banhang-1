@@ -1,0 +1,102 @@
+﻿@model _FHS_Library_Management.Models.SachViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Sách";
+}
+
+<h1>Chỉnh sửa</h1>
+<h4>Sách</h4>
+<hr />
+<div style="max-width: 500px;">
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" style="color: red;"></div>
+
+        @* Input ẩn chứa ID của sách đang sửa *@
+        <input type="hidden" asp-for="Id" />
+        @* Input ẩn chứa tên ảnh hiện tại (để giữ lại nếu không đổi ảnh) *@
+        <input type="hidden" asp-for="CurrentHinhAnh" />
+
+        @* Thông tin cơ bản *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TenSach">Tên Sách</label>
+            <input asp-for="TenSach" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TenSach" style="color: red; font-size: 0.9em;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="GiaBan">Giá Bán</label>
+            <input asp-for="GiaBan" type="number" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="GiaBan" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        @* Các Dropdown Khóa ngoại *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TheLoaiId">Thể Loại</label>
+            <select asp-for="TheLoaiId" asp-items="ViewBag.TheLoaiId" style="width: 100%; padding: 5px;"><option value="">-- Chọn Thể Loại --</option></select>
+            <span asp-validation-for="TheLoaiId" style="color: red; font-size: 0.9em;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TacGiaId">Tác Giả</label>
+            <select asp-for="TacGiaId" asp-items="ViewBag.TacGiaId" style="width: 100%; padding: 5px;"><option value="">-- Chọn Tác Giả --</option></select>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="NhaXuatBanId">Nhà Xuất Bản</label>
+            <select asp-for="NhaXuatBanId" asp-items="ViewBag.NhaXuatBanId" style="width: 100%; padding: 5px;"><option value="">-- Chọn Nhà Xuất Bản --</option></select>
+        </div>
+
+        @* Hiển thị Ảnh hiện tại (lấy từ ViewModel) *@
+        @if (!string.IsNullOrEmpty(Model.CurrentHinhAnh))
+        {
+            <div style="margin-bottom: 10px;">
+                <label>Ảnh bìa hiện tại:</label><br />
+                <img src="/images/product-images/@Model.CurrentHinhAnh" style="max-width: 150px; max-height: 150px;" alt="Ảnh bìa hiện tại" />
+            </div>
+        }
+
+        @* Ô Upload Ảnh Mới *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="ImageFile">Chọn ảnh mới (để thay đổi)</label>
+            <input asp-for="ImageFile" type="file" style="width: 100%;" />
+            <span asp-validation-for="ImageFile" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        @* === CÁC TRƯỜNG CHO ChiTiet_Sach === *@
+        <div style="margin-bottom: 10px;">
+            <label asp-for="SoTrang">Số Trang</label>
+            <input asp-for="SoTrang" type="number" style="width: 100%; padding: 5px;" />
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="LoaiBia">Loại Bìa</label>
+            <input asp-for="LoaiBia" style="width: 100%; padding: 5px;" />
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="NgayPhatHanh">Ngày Phát Hành</label>
+            <input asp-for="NgayPhatHanh" type="date" style="width: 100%; padding: 5px;" />
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="KichThuoc">Kích Thước</label>
+            <input asp-for="KichThuoc" style="width: 100%; padding: 5px;" />
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="DanhGia">Đánh giá (1-5)</label>
+            <input asp-for="DanhGia" type="number" min="1" max="5" style="width: 100%; padding: 5px;" />
+        </div>
+        @* ========================================= *@
+
+        <div style="margin-bottom: 10px;">
+            <label asp-for="MoTa">Mô Tả</label>
+            <textarea asp-for="MoTa" style="width: 100%; padding: 5px;"></textarea>
+            <span asp-validation-for="MoTa" style="color: red; font-size: 0.9em;"></span>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label asp-for="TrongLuong">Trọng Lượng (gam)</label>
+            <input asp-for="TrongLuong" type="number" step="0.01" style="width: 100%; padding: 5px;" />
+            <span asp-validation-for="TrongLuong" style="color: red; font-size: 0.9em;"></span>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <input type="submit" value="Lưu thay đổi" style="padding: 10px 15px;" />
+        </div>
+    </form>
+</div>
+
+<div style=" margin-top:
